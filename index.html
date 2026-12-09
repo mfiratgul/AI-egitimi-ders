@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Fırat'ın kişisel tanıtım sayfası.">
+  <title>Fırat | Kişisel Sayfa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: rgba(255, 255, 255, .82);
+      --text: #172033;
+      --muted: #667085;
+      --line: #e4e9f2;
+      --accent: #5b63e8;
+      --accent-soft: #ececff;
+      --glow: rgba(91, 99, 232, .14);
+      --shadow: 0 24px 70px rgba(28, 38, 75, .1);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #10131d;
+      --surface: rgba(26, 31, 46, .86);
+      --text: #f1f3fb;
+      --muted: #a7afc2;
+      --line: #30374b;
+      --accent: #a5a8ff;
+      --accent-soft: #292a4d;
+      --glow: rgba(117, 123, 255, .16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 0, var(--glow), transparent 55%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .page { width: min(100%, 760px); }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    .theme-button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--surface);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .theme-button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .theme-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .hero { padding: clamp(28px, 7vw, 58px); border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    h1 { margin: 0; font-size: clamp(3rem, 12vw, 5.4rem); line-height: .98; letter-spacing: -.065em; }
+    .intro { max-width: 560px; margin: 20px 0 0; color: var(--muted); font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.75; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 20px; }
+    .section {
+      min-height: 152px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--bg);
+    }
+    .icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 12px; color: var(--accent); background: var(--accent-soft); font-size: 1.15rem; }
+    h2 { margin: 0 0 7px; font-size: 1rem; letter-spacing: -.02em; }
+    .section p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    footer { padding: 0 24px 22px; color: var(--muted); font-size: .78rem; text-align: center; }
+    @media (max-width: 520px) {
+      body { padding: 18px 14px; }
+      .topbar { margin-bottom: 12px; }
+      .card { border-radius: 23px; }
+      .hero { padding: 32px 24px; }
+      .sections { grid-template-columns: 1fr; gap: 11px; padding: 14px; }
+      .section { min-height: 0; padding: 18px; }
+      .icon { margin-bottom: 13px; }
+      footer { padding-bottom: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <button class="theme-button" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel">Koyu tema</span>
+      </button>
+    </div>
+    <article class="card">
+      <header class="hero">
+        <p class="eyebrow"><span class="dot"></span> Kısaca ben</p>
+        <h1>Merhaba,<br>ben Fırat.</h1>
+        <p class="intro">Bilgisayar mühendisliği öğrencisiyim; dijital dünyanın nasıl çalıştığını ve nasıl daha güvenli olabileceğini keşfetmeyi seviyorum.</p>
+      </header>
+      <div class="sections">
+        <section class="section" aria-labelledby="education-title">
+          <div class="icon" aria-hidden="true">⌘</div>
+          <h2 id="education-title">Eğitim</h2>
+          <p>Bilgisayar mühendisliği okuyorum.</p>
+        </section>
+        <section class="section" aria-labelledby="interest-title">
+          <div class="icon" aria-hidden="true">⌁</div>
+          <h2 id="interest-title">İlgi alanım</h2>
+          <p>Siber güvenlik konularına ilgi duyuyorum.</p>
+        </section>
+        <section class="section" aria-labelledby="goal-title">
+          <div class="icon" aria-hidden="true">↗</div>
+          <h2 id="goal-title">Hedefim</h2>
+          <p>Bilgimi geliştirip daha güvenli sistemlere katkı sunmak istiyorum.</p>
+        </section>
+        <section class="section" aria-labelledby="approach-title">
+          <div class="icon" aria-hidden="true">✳</div>
+          <h2 id="approach-title">Yaklaşımım</h2>
+          <p>Merakla öğreniyor, öğrendiklerimi uygulayarak pekiştiriyorum.</p>
+        </section>
+      </div>
+      <footer>Tanıştığımıza memnun oldum.</footer>
+    </article>
+  </main>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const icon = document.getElementById('themeIcon');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? 'Açık temayı aç' : 'Koyu temayı aç');
+      label.textContent = isDark ? 'Açık tema' : 'Koyu tema';
+      icon.textContent = isDark ? '☀️' : '🌙';
+      metaTheme.content = isDark ? '#10131d' : '#f5f7fb';
+      try { localStorage.setItem('firat-theme', theme); } catch (_) {}
+    }
+
+    let initialTheme = 'light';
+    try { initialTheme = localStorage.getItem('firat-theme') || 'light'; } catch (_) {}
+    setTheme(initialTheme === 'dark' ? 'dark' : 'light');
+    toggle.addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
