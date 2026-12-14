@@ -3,153 +3,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#f7f8fb">
   <meta name="description" content="Fırat'ın kişisel tanıtım sayfası.">
   <title>Fırat | Kişisel Sayfa</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f5f7fb;
-      --surface: rgba(255, 255, 255, .82);
-      --text: #172033;
-      --muted: #667085;
-      --line: #e4e9f2;
-      --accent: #5b63e8;
-      --accent-soft: #ececff;
-      --glow: rgba(91, 99, 232, .14);
-      --shadow: 0 24px 70px rgba(28, 38, 75, .1);
+      --bg: #f7f8fb;
+      --bg-grid: rgba(23, 32, 51, .045);
+      --surface: rgba(255, 255, 255, .78);
+      --surface-solid: #ffffff;
+      --text: #0f1729;
+      --muted: #5d6679;
+      --line: rgba(15, 23, 41, .09);
+      --accent: #4f46e5;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, .09);
+      --shadow: 0 1px 2px rgba(15, 23, 41, .04), 0 18px 50px -12px rgba(15, 23, 41, .12);
+      --radius: 22px;
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #10131d;
-      --surface: rgba(26, 31, 46, .86);
-      --text: #f1f3fb;
-      --muted: #a7afc2;
-      --line: #30374b;
-      --accent: #a5a8ff;
-      --accent-soft: #292a4d;
-      --glow: rgba(117, 123, 255, .16);
-      --shadow: 0 24px 70px rgba(0, 0, 0, .3);
+      --bg: #0a0d16;
+      --bg-grid: rgba(255, 255, 255, .035);
+      --surface: rgba(20, 25, 39, .72);
+      --surface-solid: #141927;
+      --text: #eef1f8;
+      --muted: #9aa3b8;
+      --line: rgba(255, 255, 255, .08);
+      --accent: #8b85ff;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(139, 133, 255, .12);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 60px -16px rgba(0, 0, 0, .6);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 28px 18px;
-      display: grid;
-      place-items: center;
       color: var(--text);
-      background: radial-gradient(ellipse at 50% 0, var(--glow), transparent 55%), var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60rem 30rem at 80% -10%, var(--accent-soft), transparent 60%),
+        radial-gradient(40rem 24rem at -10% 10%, rgba(14, 165, 233, .07), transparent 60%),
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background-color .25s ease, color .25s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .3s ease, color .3s ease;
     }
-    .page { width: min(100%, 760px); }
-    .topbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
-    .theme-button {
-      min-height: 44px;
-      display: inline-flex;
+    a { color: inherit; }
+    .wrap { width: min(100% - 36px, 880px); margin: 0 auto; }
+
+    /* Üst menü */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 16px 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 15px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 8px 8px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      color: var(--text);
-      background: var(--surface);
-      font: inherit;
-      font-size: .9rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .theme-button:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .theme-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 28px;
       background: var(--surface);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
     }
-    .hero { padding: clamp(28px, 7vw, 58px); border-bottom: 1px solid var(--line); }
-    .eyebrow {
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+    .logo {
+      width: 32px; height: 32px;
+      display: grid; place-items: center;
+      border-radius: 10px;
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 550;
+      text-decoration: none;
+      transition: color .2s ease, background .2s ease;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--accent-soft); }
+    .theme-button {
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin: 0 0 20px;
-      color: var(--accent);
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
-    h1 { margin: 0; font-size: clamp(3rem, 12vw, 5.4rem); line-height: .98; letter-spacing: -.065em; }
-    .intro { max-width: 560px; margin: 20px 0 0; color: var(--muted); font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.75; }
-    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 20px; }
-    .section {
-      min-height: 152px;
-      padding: 22px;
+      padding: 8px 14px;
       border: 1px solid var(--line);
-      border-radius: 19px;
-      background: var(--bg);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--surface-solid);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease;
     }
-    .icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border-radius: 12px; color: var(--accent); background: var(--accent-soft); font-size: 1.15rem; }
-    h2 { margin: 0 0 7px; font-size: 1rem; letter-spacing: -.02em; }
-    .section p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
-    footer { padding: 0 24px 22px; color: var(--muted); font-size: .78rem; text-align: center; }
-    @media (max-width: 520px) {
-      body { padding: 18px 14px; }
-      .topbar { margin-bottom: 12px; }
-      .card { border-radius: 23px; }
-      .hero { padding: 32px 24px; }
-      .sections { grid-template-columns: 1fr; gap: 11px; padding: 14px; }
-      .section { min-height: 0; padding: 18px; }
-      .icon { margin-bottom: 13px; }
-      footer { padding-bottom: 19px; }
+    .theme-button:hover { border-color: var(--accent); transform: translateY(-1px); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+    /* Giriş */
+    .hero { padding: clamp(56px, 11vw, 120px) 0 clamp(40px, 7vw, 72px); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 26px;
+      padding: 6px 14px 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 550;
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    .pulse { position: relative; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: #22c55e; }
+    .pulse::after {
+      content: "";
+      position: absolute; inset: -4px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, .35);
+      animation: pulse 2s ease-out infinite;
+    }
+    @keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 9vw, 5.6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+    .gradient {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .intro {
+      max-width: 600px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.4vw, 1.22rem);
+      line-height: 1.7;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: .95rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+      box-shadow: 0 10px 30px -10px var(--accent);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px var(--accent); }
+    .btn-ghost { border: 1px solid var(--line); background: var(--surface); }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    /* Bölümler */
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .kicker { margin: 0; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .section-title { margin: 6px 0 0; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.035em; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute; inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    .card:hover::before { opacity: 1; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .icon {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .num { color: var(--muted); font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: .7; }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+
+    /* İletişim */
+    .contact { margin: clamp(48px, 8vw, 80px) 0 0; }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: clamp(26px, 5vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      background:
+        radial-gradient(30rem 14rem at 100% 0, var(--accent-soft), transparent 70%),
+        var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .contact-card h2 { margin: 6px 0 8px; font-size: clamp(1.4rem, 4vw, 1.9rem); letter-spacing: -.035em; }
+    .contact-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .contact-card .kicker { color: var(--accent); }
+    .mail-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .copy-btn { cursor: pointer; font: inherit; color: var(--text); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 48px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* Giriş animasyonu */
+    .reveal { opacity: 0; transform: translateY(14px); animation: reveal .7s cubic-bezier(.2, .7, .2, 1) forwards; }
+    .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
+    @keyframes reveal { to { opacity: 1; transform: none; } }
+
+    @media (max-width: 640px) {
+      .nav-links a { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+      .btn { flex: 1 1 auto; justify-content: center; }
+      .mail-row { width: 100%; }
+      .theme-text { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
-  <main class="page">
-    <div class="topbar">
-      <button class="theme-button" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Koyu tema</span>
-      </button>
-    </div>
-    <article class="card">
-      <header class="hero">
-        <p class="eyebrow"><span class="dot"></span> Kısaca ben</p>
-        <h1>Merhaba,<br>ben Fırat.</h1>
-        <p class="intro">Bilgisayar mühendisliği öğrencisiyim; dijital dünyanın nasıl çalıştığını ve nasıl daha güvenli olabileceğini keşfetmeyi seviyorum.</p>
-      </header>
-      <div class="sections">
-        <section class="section" aria-labelledby="education-title">
-          <div class="icon" aria-hidden="true">⌘</div>
-          <h2 id="education-title">Eğitim</h2>
-          <p>Bilgisayar mühendisliği okuyorum.</p>
-        </section>
-        <section class="section" aria-labelledby="interest-title">
-          <div class="icon" aria-hidden="true">⌁</div>
-          <h2 id="interest-title">İlgi alanım</h2>
-          <p>Siber güvenlik konularına ilgi duyuyorum.</p>
-        </section>
-        <section class="section" aria-labelledby="goal-title">
-          <div class="icon" aria-hidden="true">↗</div>
-          <h2 id="goal-title">Hedefim</h2>
-          <p>Bilgimi geliştirip daha güvenli sistemlere katkı sunmak istiyorum.</p>
-        </section>
-        <section class="section" aria-labelledby="approach-title">
-          <div class="icon" aria-hidden="true">✳</div>
-          <h2 id="approach-title">Yaklaşımım</h2>
-          <p>Merakla öğreniyor, öğrendiklerimi uygulayarak pekiştiriyorum.</p>
-        </section>
+  <nav class="nav" aria-label="Ana menü">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true">F</span>Fırat</a>
+      <div class="nav-links">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#iletisim">İletişim</a>
+        <button class="theme-button" id="themeToggle" type="button" aria-pressed="false" aria-label="Koyu temayı aç">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-text" id="themeLabel">Koyu tema</span>
+        </button>
       </div>
-                  <footer>Tanıştığımıza memnun oldum. · <a href="mailto:muhammesfiratgul.01@gmail.com" style="color: var(--accent);">muhammesfiratgul.01@gmail.com</a></footer>
-    </article>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <p class="badge reveal d1"><span class="pulse" aria-hidden="true"></span>Bilgisayar Mühendisliği Öğrencisi</p>
+      <h1 class="reveal d2">Merhaba,<br>ben <span class="gradient">Fırat.</span></h1>
+      <p class="intro reveal d3">Bilgisayar mühendisliği öğrencisiyim; dijital dünyanın nasıl çalıştığını ve nasıl daha güvenli olabileceğini keşfetmeyi seviyorum.</p>
+      <div class="actions reveal d4">
+        <a class="btn btn-primary" href="mailto:muhammesfiratgul.01@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          İletişime geç
+        </a>
+        <a class="btn btn-ghost" href="#hakkimda">Beni tanı</a>
+      </div>
+    </header>
+
+    <section id="hakkimda" aria-labelledby="about-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Kısaca ben</p>
+          <h2 class="section-title" id="about-title">Hakkımda</h2>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+            <span class="num">01</span>
+          </div>
+          <h3>Eğitim</h3>
+          <p>Bilgisayar mühendisliği okuyorum.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <span class="num">02</span>
+          </div>
+          <h3>İlgi alanım</h3>
+          <p>Siber güvenlik konularına ilgi duyuyorum.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+            <span class="num">03</span>
+          </div>
+          <h3>Hedefim</h3>
+          <p>Bilgimi geliştirip daha güvenli sistemlere katkı sunmak istiyorum.</p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+            <span class="num">04</span>
+          </div>
+          <h3>Yaklaşımım</h3>
+          <p>Merakla öğreniyor, öğrendiklerimi uygulayarak pekiştiriyorum.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="iletisim" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div>
+          <p class="kicker">İletişim</p>
+          <h2 id="contact-title">Tanıştığımıza memnun oldum.</h2>
+          <p>Bir fikrin, sorun ya da iş birliği teklifin varsa yazman yeterli.</p>
+        </div>
+        <div class="mail-row">
+          <a class="btn btn-primary" href="mailto:muhammesfiratgul.01@gmail.com">muhammesfiratgul.01@gmail.com</a>
+          <button class="btn btn-ghost copy-btn" id="copyMail" type="button" data-mail="muhammesfiratgul.01@gmail.com">Kopyala</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year">2026</span> Fırat</span>
+      <span>Merakla öğrenmeye devam.</span>
+    </footer>
   </main>
+
   <script>
     const toggle = document.getElementById('themeToggle');
     const label = document.getElementById('themeLabel');
@@ -163,7 +383,7 @@
       toggle.setAttribute('aria-label', isDark ? 'Açık temayı aç' : 'Koyu temayı aç');
       label.textContent = isDark ? 'Açık tema' : 'Koyu tema';
       icon.textContent = isDark ? '☀️' : '🌙';
-      metaTheme.content = isDark ? '#10131d' : '#f5f7fb';
+      metaTheme.content = isDark ? '#0a0d16' : '#f7f8fb';
       try { localStorage.setItem('firat-theme', theme); } catch (_) {}
     }
 
@@ -173,6 +393,19 @@
     toggle.addEventListener('click', () => {
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     });
+
+    const copyBtn = document.getElementById('copyMail');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.mail);
+        copyBtn.textContent = 'Kopyalandı ✓';
+      } catch (_) {
+        copyBtn.textContent = 'Kopyalanamadı';
+      }
+      setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1800);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
